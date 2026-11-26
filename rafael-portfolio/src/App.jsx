@@ -231,7 +231,7 @@ function App() {
             <footer className="site-footer">
               <div className="site-footer-inner">
                 <span>© {new Date().getFullYear()} Vanca Rafael Marian</span>
-                <a href="https://play.google.com/store/apps/developer?id=NRStrength" target="_blank" rel="noopener noreferrer">
+                <a href="https://play.google.com/store/apps/developer?id=Vanra+Systems" target="_blank" rel="noopener noreferrer">
                   Vanra Systems — Android apps &amp; embedded systems
                 </a>
               </div>

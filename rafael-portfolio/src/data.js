@@ -98,7 +98,7 @@ export const personalInfo = {
   facebook: "https://www.facebook.com/vancarafael.vancarafael/",
   instagram: "https://www.instagram.com/rafael.vanca/",
   producthunt: "https://www.producthunt.com/@rafael_marian_vanca",
-  playStore: "https://play.google.com/store/apps/developer?id=NRStrength",
+  playStore: "https://play.google.com/store/apps/developer?id=Vanra+Systems",
   about: {
     en: "Embedded Software Engineer in the Advance Innovation Team, working to develop products that will innovate the Automotive Industry. Passionate about new technologies, from FPGA and Control Logic to Machine Learning integration in embedded systems.",
     ro: "Inginer Software Embedded în echipa de Inovație Avansată, lucrând la dezvoltarea produselor care vor inova industria auto. Pasionat de noile tehnologii, de la FPGA și logică de control până la integrarea Machine Learning în sisteme embedded."
@@ -403,6 +403,97 @@ export const projects = [
     details: {
       en: ["Full Powertrain Simulation (Grid to Wheel).", "Reinforcement Learning (DDPG agents).", "CI/CD with Jenkins & GitHub Actions."],
       ro: ["Simulare Completă Tren de Rulare.", "Reinforcement Learning (Agenți DDPG).", "CI/CD cu Jenkins & GitHub Actions."]
+    }
+  },
+
+  // --- RASPBERRY PI PICO NN ANOMALY DETECTION ---
+  {
+    id: "pico-nn-anomaly",
+    categoryFilter: ["embedded-sw", "hardware"],
+    title: "Neural Network — Edge AI / Anomaly Detection using Raspberry Pi Pico",
+    category: "Edge AI & Embedded",
+    tech: "Python, TensorFlow, C++17, Pico SDK, RP2040",
+    image: "/images/pico-nn-anomaly/cover.webp",
+    gallery: [
+      "/images/pico-nn-anomaly/cover.webp",
+      "/images/pico-nn-anomaly/img1.webp"
+    ],
+    link: "/docs/pico-anomaly-detection.pdf",
+    github: "https://github.com/RafaelMarian/RaspberryPIPicoNNAnomalyDetection",
+    desc: {
+      en: "Autoencoder anomaly detector trained on the AI4I 2020 dataset and deployed on a Raspberry Pi Pico, with inference in about 40 µs per sample.",
+      ro: "Detector de anomalii de tip autoencoder, antrenat pe setul de date AI4I 2020 și rulat pe un Raspberry Pi Pico, cu inferență de circa 40 µs pe eșantion."
+    },
+    extendedSummary: {
+      en: "An autoencoder is trained in Python (pandas, NumPy, scikit-learn, TensorFlow) on normal samples from the real AI4I 2020 Predictive Maintenance dataset. The weights are then exported to C++ (model_weights.h) and run on a Raspberry Pi Pico (RP2040, dual-core Cortex-M0+, 264 KB SRAM) using the Pico SDK and CMake (C++17). The network is 5 → 8 → 4 → 8 → 5 with ReLU activations, trained for 40 epochs with Adam and MSE; the five inputs are air temperature, process temperature, rotational speed, torque, and tool wear. An anomaly is flagged when the mean absolute reconstruction error crosses a threshold. On-device inference takes about 40 microseconds per sample, with results reported over serial (pyserial).",
+      ro: "Un autoencoder este antrenat în Python (pandas, NumPy, scikit-learn, TensorFlow) pe eșantioane normale din setul real AI4I 2020 Predictive Maintenance. Ponderile sunt apoi exportate în C++ (model_weights.h) și rulate pe un Raspberry Pi Pico (RP2040, dual-core Cortex-M0+, 264 KB SRAM) cu Pico SDK și CMake (C++17). Rețeaua este 5 → 8 → 4 → 8 → 5, cu activări ReLU, antrenată 40 de epoci cu Adam și MSE; cele cinci intrări sunt temperatura aerului, temperatura de proces, turația, cuplul și uzura sculei. O anomalie este semnalată când eroarea medie absolută de reconstrucție depășește un prag. Inferența pe dispozitiv durează circa 40 de microsecunde pe eșantion, iar rezultatele sunt transmise pe serial (pyserial)."
+    },
+    details: {
+      en: [
+        "Trained on normal AI4I 2020 data only (Python / TensorFlow).",
+        "Weights exported to C++ (model_weights.h) and built with Pico SDK + CMake.",
+        "Network 5 → 8 → 4 → 8 → 5, ReLU, Adam, MSE, 40 epochs.",
+        "Anomaly score: mean absolute reconstruction error vs. a threshold.",
+        "On-device inference ≈ 40 µs/sample; results over serial (pyserial).",
+        '<a href="/docs/pico-anomaly-detection.pdf" target="_blank" rel="noreferrer">Project write-up (PDF)</a>',
+        'Cover photo: Raspberry Pi Pico by Michael H. („Laserlicht”), <a href="https://commons.wikimedia.org/wiki/File:Raspberry_pi_pico_(cropped)_top.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> (resized).'
+      ],
+      ro: [
+        "Antrenat doar pe date normale AI4I 2020 (Python / TensorFlow).",
+        "Ponderi exportate în C++ (model_weights.h) și compilate cu Pico SDK + CMake.",
+        "Rețea 5 → 8 → 4 → 8 → 5, ReLU, Adam, MSE, 40 de epoci.",
+        "Scor de anomalie: eroarea medie absolută de reconstrucție față de un prag.",
+        "Inferență pe dispozitiv ≈ 40 µs/eșantion; rezultate pe serial (pyserial).",
+        '<a href="/docs/pico-anomaly-detection.pdf" target="_blank" rel="noreferrer">Documentația proiectului (PDF)</a>',
+        'Fotografie de copertă: Raspberry Pi Pico de Michael H. („Laserlicht”), <a href="https://commons.wikimedia.org/wiki/File:Raspberry_pi_pico_(cropped)_top.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> (redimensionată).'
+      ]
+    }
+  },
+
+  // --- CUSTOM PIC24FJ256GB110 DEVELOPMENT BOARD ---
+  {
+    id: "pic24-custom-board",
+    categoryFilter: ["embedded-sw", "hardware"],
+    title: "Custom PIC24FJ256GB110 Development Board",
+    category: "Embedded Systems",
+    tech: "PIC24FJ256GB110, XC16, MPLAB X, PICkit 5",
+    image: "/images/pic24-custom-board/cover.webp",
+    gallery: [
+      "/images/pic24-custom-board/cover.webp",
+      "/images/pic24-custom-board/img1.webp",
+      "/images/pic24-custom-board/img2.webp",
+      "/images/pic24-custom-board/img3.webp"
+    ],
+    link: "/docs/pic24-custom-board-notes.pdf",
+    desc: {
+      en: "Hand-built PIC24FJ256GB110 development board with a 12 V-to-3.3 V regulator chain, USB power and bootloader, and PICkit 5 in-circuit programming — the base board used by the Stepper Motor Controller project.",
+      ro: "Placă de dezvoltare PIC24FJ256GB110 construită manual, cu lanț de regulatoare 12 V–3.3 V, alimentare și bootloader USB și programare in-circuit cu PICkit 5 — placa de bază folosită de proiectul Stepper Motor Controller."
+    },
+    extendedSummary: {
+      en: "A two-layer perfboard development board for a PIC24FJ256GB110, built on brass standoffs around a MAJ-STAR MS-DIP/QFP adapter. The power section steps 12 V down to 9 V, 5 V and 3.3 V with L7809, L7805 and L7803 regulators, with 0.1 µF and 100 µF decoupling, a 10 µF start capacitor, and USB as an alternate supply; the MCU runs at 3.3 V. An 8 MHz crystal and PLL provide a 32 MHz system clock. In-circuit programming uses a PICkit 5 on PGD, PGC and MCLR, with a 10 kΩ MCLR pull-up and a reset/boot button. A USB bootloader taken from Microchip / MPLAB examples keeps the board in boot mode when the boot button is held; otherwise it jumps to the application at 0x2000, with about 8 KB reserved for the bootloader. Firmware is built with XC16 in MPLAB X. This is the base board used by the Stepper Motor Controller project.",
+      ro: "Placă de dezvoltare pe două nivele de perfboard pentru un PIC24FJ256GB110, construită pe stâlpi de alamă în jurul unui adaptor MAJ-STAR MS-DIP/QFP. Secțiunea de alimentare coboară 12 V la 9 V, 5 V și 3.3 V cu regulatoare L7809, L7805 și L7803, cu decuplare de 0.1 µF și 100 µF, un condensator de start de 10 µF și USB ca sursă alternativă; MCU-ul rulează la 3.3 V. Un cuarț de 8 MHz și PLL-ul asigură un ceas de sistem de 32 MHz. Programarea in-circuit folosește un PICkit 5 pe PGD, PGC și MCLR, cu pull-up de 10 kΩ pe MCLR și un buton de reset/boot. Un bootloader USB preluat din exemplele Microchip / MPLAB păstrează placa în modul boot când butonul de boot este ținut apăsat; altfel sare la aplicație la 0x2000, cu circa 8 KB rezervați pentru bootloader. Firmware-ul este construit cu XC16 în MPLAB X. Aceasta este placa de bază folosită de proiectul Stepper Motor Controller."
+    },
+    details: {
+      en: [
+        "PIC24FJ256GB110 on a MAJ-STAR MS-DIP/QFP adapter; two-layer perfboard on brass standoffs.",
+        "Power: 12 V → 9 V → 5 V → 3.3 V (L7809 / L7805 / L7803), plus USB supply.",
+        "8 MHz crystal with PLL to 32 MHz; VDD 3.3 V.",
+        "PICkit 5 in-circuit programming (PGD / PGC / MCLR, 10 kΩ pull-up + button).",
+        "USB bootloader from Microchip examples: boot button stays in boot mode, else app at 0x2000 (~8 KB reserved).",
+        "Toolchain: MPLAB X / XC16.",
+        "Base board used by the Stepper Motor Controller project.",
+        '<a href="/docs/pic24-custom-board-notes.pdf" target="_blank" rel="noreferrer">Project notes (PDF)</a>'
+      ],
+      ro: [
+        "PIC24FJ256GB110 pe adaptor MAJ-STAR MS-DIP/QFP; perfboard pe două nivele, pe stâlpi de alamă.",
+        "Alimentare: 12 V → 9 V → 5 V → 3.3 V (L7809 / L7805 / L7803), plus USB.",
+        "Cuarț 8 MHz cu PLL la 32 MHz; VDD 3.3 V.",
+        "Programare in-circuit cu PICkit 5 (PGD / PGC / MCLR, pull-up 10 kΩ + buton).",
+        "Bootloader USB din exemple Microchip: butonul de boot rămâne în modul boot, altfel aplicația la 0x2000 (circa 8 KB rezervați).",
+        "Toolchain: MPLAB X / XC16.",
+        "Placa de bază folosită de proiectul Stepper Motor Controller.",
+        '<a href="/docs/pic24-custom-board-notes.pdf" target="_blank" rel="noreferrer">Notițe de proiect (PDF)</a>'
+      ]
     }
   },
 
