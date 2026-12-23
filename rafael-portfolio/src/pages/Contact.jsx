@@ -1,6 +1,5 @@
 // src/pages/Contact.jsx
-import React, { useState, useRef } from 'react';
-import emailjs from '@emailjs/browser';
+import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Github, Linkedin, Youtube, Facebook, Instagram, Send, Copy, Check, Loader, AlertCircle } from 'lucide-react';
 import { personalInfo, labels } from '../data';
 import AndroidIcon from '../components/AndroidIcon';
@@ -9,14 +8,14 @@ import { TikTokIcon, ProductHuntIcon, XBrandIcon } from '../components/SocialIco
 const Contact = ({ lang }) => {
   const t = labels[lang].contact;
   const [copied, setCopied] = useState(false);
-  const form = useRef();
 
   // State pentru formular si trimitere
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
+    'bot-field': ''
   });
   const [submissionStatus, setSubmissionStatus] = useState({ status: 'idle', message: '' }); // idle, sending, success, error
 
@@ -32,46 +31,36 @@ const Contact = ({ lang }) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Functie de trimitere email cu EmailJS
-  const handleSubmit = (e) => {
+  // Trimite formularul prin Netlify Forms (POST urlencoded către /)
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-    if (!serviceID || !templateID || !publicKey ||
-        serviceID.startsWith('your_') ||
-        templateID.startsWith('your_') ||
-        publicKey.startsWith('your_')) {
-      setSubmissionStatus({
-        status: 'error',
-        message: lang === 'en'
-          ? 'Contact form is not configured yet. Please email me directly.'
-          : 'Formularul nu e configurat încă. Te rog scrie-mi direct pe email.',
-      });
-      return;
-    }
-
     setSubmissionStatus({ status: 'sending', message: '' });
 
-    const templateParams = {
-      from_name: formData.name,
-      from_email: formData.email,
+    const body = new URLSearchParams({
+      'form-name': 'contact',
+      'bot-field': formData['bot-field'],
+      name: formData.name,
+      email: formData.email,
       subject: formData.subject,
       message: formData.message,
-      reply_to: formData.email,
-    };
+    });
 
-    emailjs.send(serviceID, templateID, templateParams, publicKey)
-      .then((result) => {
-          console.log(result.text);
-          setSubmissionStatus({ status: 'success', message: lang === 'en' ? 'Message sent successfully!' : 'Mesaj trimis cu succes!' });
-          setFormData({ name: '', email: '', subject: '', message: '' });
-      }, (error) => {
-          console.log(error.text);
-          setSubmissionStatus({ status: 'error', message: lang === 'en' ? 'Failed to send message. Please try again.' : 'Eroare la trimitere. Vă rugăm să încercați din nou.' });
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
       });
+
+      if (!response.ok) {
+        throw new Error(`Form submission failed with status ${response.status}`);
+      }
+
+      setSubmissionStatus({ status: 'success', message: lang === 'en' ? 'Message sent successfully!' : 'Mesaj trimis cu succes!' });
+      setFormData({ name: '', email: '', subject: '', message: '', 'bot-field': '' });
+    } catch {
+      setSubmissionStatus({ status: 'error', message: lang === 'en' ? 'Failed to send message. Please try again.' : 'Eroare la trimitere. Vă rugăm să încercați din nou.' });
+    }
   };
 
   return (
@@ -154,7 +143,13 @@ const Contact = ({ lang }) => {
         </div>
 
         {/* COLOANA DREAPTA: FORMULAR */}
-        <form ref={form} className="contact-form" onSubmit={handleSubmit}>
+        <form className="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit}>
+          <input type="hidden" name="form-name" value="contact" />
+          <p hidden>
+            <label>
+              Don’t fill this out: <input name="bot-field" value={formData['bot-field']} onChange={handleChange} />
+            </label>
+          </p>
           <h3>{t.hello}</h3>
           
           <div className="form-group">
