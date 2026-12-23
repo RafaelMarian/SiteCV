@@ -406,6 +406,142 @@ export const projects = [
     }
   },
 
+  // --- ESP32 AIRSCOPE (PC INFO DISPLAY) ---
+  {
+    id: "esp32-airscope",
+    categoryFilter: ["embedded-sw", "hardware"],
+    title: "ESP32 AirScope — PC Telemetry Display",
+    category: "Embedded Systems",
+    tech: "ESP32-WROOM-32, FreeRTOS, U8g2, UDP, Python",
+    image: "/images/esp32-airscope/cover.webp",
+    gallery: [
+      "/images/esp32-airscope/cover.webp",
+      "/images/esp32-airscope/img1.webp",
+      "/images/esp32-airscope/img2.webp",
+      "/images/esp32-airscope/img3.webp",
+      "/images/esp32-airscope/img4.webp",
+      "/images/esp32-airscope/img5.webp"
+    ],
+    link: "https://github.com/RafaelMarian/ESP32WROOM_LCD_FreeRTOS_PC_INFO_DISPLAY",
+    github: "https://github.com/RafaelMarian/ESP32WROOM_LCD_FreeRTOS_PC_INFO_DISPLAY",
+    desc: {
+      en: "Dual-core FreeRTOS monitor on ESP32-WROOM-32: live laptop CPU/RAM over UDP, drawn on a 128×64 graphic LCD.",
+      ro: "Monitor FreeRTOS dual-core pe ESP32-WROOM-32: CPU/RAM live de pe laptop prin UDP, afișate pe un LCD grafic 128×64."
+    },
+    extendedSummary: {
+      en: "ESP32-AirScope is a wireless telemetry display built around an ESP32-WROOM-32 and a 128×64 monochrome graphic LCD (Crystal Clear Technology G64128S23YBW00, ST7565/NT7534-compatible, 8-bit 6800 parallel bus). A host Python sender (airscope_sender.py) streams laptop CPU and RAM usage over UDP. Core 0 runs NetRxTask: it listens on UDP port 5005, checks the 0xA5 0x5A start-of-frame marker and CRC-16/CCITT, counts sequence gaps (LOSS) and checksum errors (CRCerr), then pushes samples into a FreeRTOS queue. Core 1 runs DisplayTask at about 20 FPS with U8g2, showing RSSI, RX/LOSS, CPU/RAM, a 116-sample scrolling CPU graph, IP/CRC status, and an inverted alert banner when CPU ≥ 85%. The laptop uses a 2.4 GHz Windows Mobile Hotspot so the ESP32 can join while the PC keeps its 5 GHz uplink. Hardware is a stacked prototype: ESP32 on a pin-header board, LCD with contrast pot and 8-bit data wiring, and a lower perfboard with the analog power section.",
+      ro: "ESP32-AirScope este un display de telemetrie wireless construit în jurul unui ESP32-WROOM-32 și al unui LCD grafic monocrom 128×64 (Crystal Clear Technology G64128S23YBW00, compatibil ST7565/NT7534, magistrală paralelă 6800 pe 8 biți). Un sender Python pe host (airscope_sender.py) transmite utilizarea CPU și RAM a laptopului prin UDP. Core 0 rulează NetRxTask: ascultă pe portul UDP 5005, verifică markerul de start 0xA5 0x5A și CRC-16/CCITT, numără golurile de secvență (LOSS) și erorile de checksum (CRCerr), apoi pune eșantioanele într-o coadă FreeRTOS. Core 1 rulează DisplayTask la circa 20 FPS cu U8g2, afișând RSSI, RX/LOSS, CPU/RAM, un grafic CPU derulant de 116 eșantioane, status IP/CRC și un banner de alertă inversat când CPU ≥ 85%. Laptopul folosește un hotspot Windows pe 2.4 GHz, astfel încât ESP32 se poate conecta în timp ce PC-ul păstrează uplink-ul pe 5 GHz. Hardware-ul este un prototip stivuit: ESP32 pe o placă cu pini, LCD cu potențiometru de contrast și cablaj de date pe 8 biți, plus un perfboard inferior cu secțiunea analogică de alimentare."
+    },
+    details: {
+      en: [
+        "Dual-core FreeRTOS: NetRxTask on Core 0, DisplayTask on Core 1.",
+        "10-byte little-endian UDP frames on port 5005 with CRC-16/CCITT.",
+        "U8g2 UI at ~20 FPS: RSSI, RX/LOSS, CPU/RAM, 116-sample CPU graph.",
+        "Inverted alert banner when CPU ≥ 85%; LOSS and CRCerr counters.",
+        "128×64 LCD on 8-bit 6800 parallel: RES GPIO19, CS GPIO5, RS GPIO16, E GPIO17, D0–D7 on GPIO 13/14/27/26/25/33/32/23.",
+        "Host sender in Python (psutil) over a 2.4 GHz laptop hotspot."
+      ],
+      ro: [
+        "FreeRTOS dual-core: NetRxTask pe Core 0, DisplayTask pe Core 1.",
+        "Cadre UDP little-endian de 10 octeți pe portul 5005, cu CRC-16/CCITT.",
+        "UI U8g2 la ~20 FPS: RSSI, RX/LOSS, CPU/RAM, grafic CPU de 116 eșantioane.",
+        "Banner de alertă inversat când CPU ≥ 85%; contoare LOSS și CRCerr.",
+        "LCD 128×64 pe paralel 6800 pe 8 biți: RES GPIO19, CS GPIO5, RS GPIO16, E GPIO17, D0–D7 pe GPIO 13/14/27/26/25/33/32/23.",
+        "Sender host în Python (psutil) prin hotspot-ul de 2.4 GHz al laptopului."
+      ]
+    }
+  },
+
+  // --- STM32 NUCLEO F401 BUSGUARD ---
+  {
+    id: "stm32-busguard",
+    categoryFilter: ["embedded-sw", "hardware"],
+    title: "STM32 F401 BusGuard",
+    category: "Embedded Systems",
+    tech: "STM32F401RE, C++, FreeRTOS, SPI2, I2C1, UART",
+    image: "/images/stm32-busguard/cover.webp",
+    gallery: [
+      "/images/stm32-busguard/cover.webp",
+      "/images/stm32-busguard/img1.webp",
+      "/images/stm32-busguard/img2.webp",
+      "/images/stm32-busguard/img3.webp"
+    ],
+    link: "https://github.com/RafaelMarian/STM32Nucleo_F401_BusGuard",
+    github: "https://github.com/RafaelMarian/STM32Nucleo_F401_BusGuard",
+    desc: {
+      en: "Static FreeRTOS firmware on NUCLEO-F401RE: SPI/I2C bus recovery, lock-free UART buffering, and a host fault-injection replay harness.",
+      ro: "Firmware FreeRTOS static pe NUCLEO-F401RE: recuperare magistrale SPI/I2C, buffer UART lock-free și harness host de injecție de defecte."
+    },
+    extendedSummary: {
+      en: "F401-BusGuard is deterministic C++ firmware for the STM32F401RE (NUCLEO-F401RE) with FreeRTOS and 100% static allocation — no runtime heap. USART2 RX bytes enter a lock-free SPSC ring buffer (std::atomic acquire/release) and wake CliTask. A mutex-guarded FSM (Boot, Idle, Streaming, Backpressure, BusRecovery, FaultSafe) is timed with the Cortex-M4 DWT cycle counter at 84 MHz. BusEngineTask runs non-blocking SPI2 loopback (HAL_SPI_TransmitReceive_IT, CRC-16/CCITT) and I2C1 probes with HAL_I2C_DeInit/Init recovery on NACK. The UART link supports a text CLI and a 9-byte binary frame (SOF 0xA5 0x5A + CRC-16) with 80%/50% queue hysteresis and NACK QUEUE_FULL backpressure. HardFault and stack-overflow hooks store R0–R3, R12, LR, PC, PSR, CFSR and HFSR in a .noinit SRAM section that survives NVIC_SystemReset. Host tools send_replay.py and replay.csv inject normal, burst, CRC, I2C and fault cases over 115200 8N1.",
+      ro: "F401-BusGuard este firmware C++ determinist pentru STM32F401RE (NUCLEO-F401RE), cu FreeRTOS și alocare 100% statică — fără heap la rulare. Octeții RX de pe USART2 intră într-un ring buffer SPSC lock-free (std::atomic acquire/release) și trezesc CliTask. Un FSM protejat cu mutex (Boot, Idle, Streaming, Backpressure, BusRecovery, FaultSafe) este cronometrat cu numărătorul DWT al Cortex-M4 la 84 MHz. BusEngineTask rulează loopback SPI2 non-blocant (HAL_SPI_TransmitReceive_IT, CRC-16/CCITT) și probe I2C1 cu recuperare HAL_I2C_DeInit/Init la NACK. Legătura UART suportă CLI text și un cadru binar de 9 octeți (SOF 0xA5 0x5A + CRC-16), cu histerezis de coadă 80%/50% și backpressure NACK QUEUE_FULL. Hook-urile HardFault și stack-overflow salvează R0–R3, R12, LR, PC, PSR, CFSR și HFSR într-o secțiune SRAM .noinit care supraviețuiește lui NVIC_SystemReset. Uneltele host send_replay.py și replay.csv injectează cazuri normale, burst, CRC, I2C și fault pe 115200 8N1."
+    },
+    details: {
+      en: [
+        "100% static FreeRTOS: tasks, queues and mutexes allocated at compile time.",
+        "Lock-free SPSC ring buffer from USART2 ISR to CliTask.",
+        "Guarded FSM timed with DWT->CYCCNT at 84 MHz.",
+        "SPI2 loopback on PB15/PB14 with CRC-16; I2C1 probe and bus recovery on PB8/PB9.",
+        "Binary 9-byte frames plus CLI; backpressure at 80% / 50% watermarks.",
+        "Post-mortem crash dump in .noinit SRAM across hardware reset."
+      ],
+      ro: [
+        "FreeRTOS 100% static: task-uri, cozi și mutex-uri alocate la compilare.",
+        "Ring buffer SPSC lock-free de la ISR USART2 la CliTask.",
+        "FSM cu gărzi, cronometrat cu DWT->CYCCNT la 84 MHz.",
+        "Loopback SPI2 pe PB15/PB14 cu CRC-16; probă I2C1 și recuperare pe PB8/PB9.",
+        "Cadre binare de 9 octeți plus CLI; backpressure la praguri 80% / 50%.",
+        "Dump post-mortem în SRAM .noinit, păstrat după reset hardware."
+      ]
+    }
+  },
+
+  // --- PIC18F47Q10 SIGNAL THRESHOLD MONITOR ---
+  {
+    id: "pic18-signal-monitor",
+    categoryFilter: ["embedded-sw", "hardware"],
+    title: "PIC18 Signal Threshold Monitor & Logger",
+    category: "Embedded Systems",
+    tech: "PIC18F47Q10, C99, XC8, UART, ADCC, Octave",
+    image: "/images/pic18-signal-monitor/cover.webp",
+    gallery: [
+      "/images/pic18-signal-monitor/cover.webp",
+      "/images/pic18-signal-monitor/img1.webp",
+      "/images/pic18-signal-monitor/img2.webp",
+      "/images/pic18-signal-monitor/img3.webp",
+      "/images/pic18-signal-monitor/img4.webp",
+      "/images/pic18-signal-monitor/img5.webp"
+    ],
+    link: "https://github.com/RafaelMarian/PIC18FSignalThresholdMonitorLogger",
+    github: "https://github.com/RafaelMarian/PIC18FSignalThresholdMonitorLogger",
+    desc: {
+      en: "Bare-metal PIC18F47Q10 firmware: UART waveform capture, pot-set dual thresholds, noise injection, fixed-point filters, and CSV export.",
+      ro: "Firmware bare-metal PIC18F47Q10: captură de forme de undă pe UART, praguri duale setate din potențiometru, injecție de zgomot, filtre în virgulă fixă și export CSV."
+    },
+    extendedSummary: {
+      en: "Bare-metal C99 firmware for the PIC18F47Q10 on the Curiosity HPC (DM164136) board, clocked from the internal HFINTOSC at 16 MHz. Signed 16-bit samples arrive on UART1 at 9600 8N1 through an interrupt-driven 128-byte RX ring buffer (RC6 TX, RC7 RX). The on-board potentiometer on RA0 (10-bit ADCC) sets independent positive and negative thresholds (0..50 magnitude). Buttons S1 (RB4) and S2 (RC5) walk a state machine: IDLE → LOAD_SIGNAL → SET_PRAG → ADD_NOISE → FILTER_SIGNAL → RETRY_CHOICE / EXPORT_CSV, with a FAULT state cleared by CLR. Noise is an LFSR16 generator (seed 0xACE1) at OFF/LOW/MED/HIGH. Filters are fixed-point MOVING_AVG (4-sample rounded), EMA (diff >> 2) and MEDIAN_3. Samples strictly inside (prag_neg, prag_pos) pass through; values at or beyond either threshold are zeroed in the final stage. The MCU streams a CSV capture (clean, noisy, filtered, final, plus MAE) that GNU Octave plots with plot_semnale.m. Status LEDs on RA4/RA5 show state and fault blink codes. Sample buffers default to 125 points to fit device SRAM.",
+      ro: "Firmware C99 bare-metal pentru PIC18F47Q10 pe placa Curiosity HPC (DM164136), tactat din HFINTOSC intern la 16 MHz. Eșantioanele signed pe 16 biți sosesc pe UART1 la 9600 8N1 printr-un ring buffer RX de 128 de octeți, condus de întreruperi (RC6 TX, RC7 RX). Potențiometrul de pe RA0 (ADCC pe 10 biți) setează praguri independente pozitiv și negativ (magnitudine 0..50). Butoanele S1 (RB4) și S2 (RC5) parcurg o mașină de stări: IDLE → LOAD_SIGNAL → SET_PRAG → ADD_NOISE → FILTER_SIGNAL → RETRY_CHOICE / EXPORT_CSV, cu o stare FAULT ștearsă prin CLR. Zgomotul este un generator LFSR16 (seed 0xACE1) pe nivelurile OFF/LOW/MED/HIGH. Filtrele sunt în virgulă fixă: MOVING_AVG (medie rotunjită pe 4 eșantioane), EMA (diff >> 2) și MEDIAN_3. Eșantioanele strict în interiorul intervalului (prag_neg, prag_pos) trec neschimbate; valorile la sau dincolo de oricare prag sunt puse pe 0 în etapa finală. MCU-ul transmite o captură CSV (clean, noisy, filtered, final, plus MAE) pe care GNU Octave o plotează cu plot_semnale.m. LED-urile de status de pe RA4/RA5 afișează coduri de blink pentru stare și fault. Bufferele de eșantioane au implicit 125 de puncte, ca să încapă în SRAM-ul dispozitivului."
+    },
+    details: {
+      en: [
+        "PIC18F47Q10 on Curiosity HPC; HFINTOSC 16 MHz; XC8 C99 in MPLAB X.",
+        "UART1 9600 8N1 with a 128-byte interrupt RX ring buffer.",
+        "RA0 potentiometer sets prag_pos and prag_neg (0..50).",
+        "LFSR16 noise: OFF / LOW / MED / HIGH.",
+        "Fixed-point MOVING_AVG, EMA and MEDIAN_3; dual-threshold windowing.",
+        "CSV export over UART; Octave plots of clean / noisy / filtered / final."
+      ],
+      ro: [
+        "PIC18F47Q10 pe Curiosity HPC; HFINTOSC 16 MHz; XC8 C99 în MPLAB X.",
+        "UART1 9600 8N1 cu ring buffer RX de 128 de octeți, pe întreruperi.",
+        "Potențiometrul de pe RA0 setează prag_pos și prag_neg (0..50).",
+        "Zgomot LFSR16: OFF / LOW / MED / HIGH.",
+        "MOVING_AVG, EMA și MEDIAN_3 în virgulă fixă; fereastră cu prag dual.",
+        "Export CSV pe UART; ploturi Octave pentru clean / noisy / filtered / final."
+      ]
+    }
+  },
+
   // --- RASPBERRY PI PICO NN ANOMALY DETECTION ---
   {
     id: "pico-nn-anomaly",
