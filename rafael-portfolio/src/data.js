@@ -420,7 +420,8 @@ export const projects = [
       "/images/esp32-airscope/img2.webp",
       "/images/esp32-airscope/img3.webp",
       "/images/esp32-airscope/img4.webp",
-      "/images/esp32-airscope/img5.webp"
+      "/images/esp32-airscope/img5.webp",
+      "/images/esp32-airscope/img6.webp"
     ],
     link: "https://github.com/RafaelMarian/ESP32WROOM_LCD_FreeRTOS_PC_INFO_DISPLAY",
     github: "https://github.com/RafaelMarian/ESP32WROOM_LCD_FreeRTOS_PC_INFO_DISPLAY",
