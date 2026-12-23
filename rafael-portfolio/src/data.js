@@ -464,7 +464,8 @@ export const projects = [
       "/images/stm32-busguard/cover.webp",
       "/images/stm32-busguard/img1.webp",
       "/images/stm32-busguard/img2.webp",
-      "/images/stm32-busguard/img3.webp"
+      "/images/stm32-busguard/img3.webp",
+      "/images/stm32-busguard/img4.webp"
     ],
     link: "https://github.com/RafaelMarian/STM32Nucleo_F401_BusGuard",
     github: "https://github.com/RafaelMarian/STM32Nucleo_F401_BusGuard",
@@ -510,7 +511,8 @@ export const projects = [
       "/images/pic18-signal-monitor/img2.webp",
       "/images/pic18-signal-monitor/img3.webp",
       "/images/pic18-signal-monitor/img4.webp",
-      "/images/pic18-signal-monitor/img5.webp"
+      "/images/pic18-signal-monitor/img5.webp",
+      "/images/pic18-signal-monitor/img6.webp"
     ],
     link: "https://github.com/RafaelMarian/PIC18FSignalThresholdMonitorLogger",
     github: "https://github.com/RafaelMarian/PIC18FSignalThresholdMonitorLogger",
